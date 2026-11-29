@@ -13,7 +13,7 @@ document.querySelectorAll('.epochs__list li').forEach(function (li) {
 });
 
 // Якщо користувач увійшов — замінюємо кнопки в хедері на ім’я та «Вийти»
-var box = document.getElementById('authActions');
+let box = document.getElementById('authActions');
 window.currentUserPromise = window.api ? api.me() : Promise.resolve({ user: null });
 
 if (box && window.api) {
@@ -22,10 +22,11 @@ if (box && window.api) {
     box.textContent = '';
     var s = document.createElement('a'); s.className = 'user'; s.textContent = d.user.username;
     s.href = '/profile.html';
-    var b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn--ghost'; b.textContent = 'Вийти';
+    let b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn--ghost'; b.textContent = 'Вийти';
     b.onclick = function () { api.logout().then(function () { location.reload(); }); };
     box.append(s, b);
-    showStats(d.stats);
+    let profileParams = new URLSearchParams(window.location.search);
+    if (!profileParams.get('user') && !profileParams.get('username')) showStats(d.stats);
   }).catch(function () { });
 }
 
