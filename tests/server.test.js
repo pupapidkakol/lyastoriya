@@ -205,6 +205,35 @@ describe('API сервера', { skip: skipReason() }, () => {
     }
   });
 
+  test('пошук користувачів і публічний профіль доступні без чужого email', async () => {
+    const list = await call('GET', '/api/users?q=tes');
+    assert.equal(list.status, 200);
+    assert.deepEqual(list.json.users, [{ username: USER.username }]);
+
+    const profile = await call('GET', '/api/users/TESTER_1');
+    assert.equal(profile.status, 200);
+    assert.equal(profile.json.user.username, USER.username);
+    assert.equal(profile.json.stats.games, 5);
+    assert.ok(!('email' in profile.json.user));
+
+    const missing = await call('GET', '/api/users/no-such-user');
+    assert.equal(missing.status, 404);
+  });
+
+  test('пошук і відкриття профілю коректно обробляють регістр кириличних імен', async () => {
+    const registration = await call('POST', '/api/register', {
+      body: { username: 'Олена', email: 'olena@example.com', password: USER.password }
+    });
+    assert.equal(registration.status, 201);
+
+    const list = await call('GET', '/api/users?q=ОЛЕН');
+    assert.deepEqual(list.json.users, [{ username: 'Олена' }]);
+
+    const profile = await call('GET', '/api/users/ОЛЕНА');
+    assert.equal(profile.status, 200);
+    assert.equal(profile.json.user.username, 'Олена');
+  });
+
   // ---- Захист ----
   test('POST не у форматі JSON → 415', async () => {
     const r = await call('POST', '/api/results', { cookie, raw: 'game=quiz', headers: { 'content-type': 'text/plain' } });

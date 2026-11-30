@@ -105,6 +105,29 @@ app.get('/api/me', (req, res) => {
   res.json({ user: { username: req.user.username }, stats: { games: s.games, kinds: s.kinds, correctPct: s.total ? Math.round(100 * s.score / s.total) : 0 } });
 });
 
+app.get('/api/users', (req, res) => {
+  const query = str(req.query.q);
+  const limit = Math.min(50, Math.max(1, Number.parseInt(req.query.limit, 10) || 20));
+  const normalizedQuery = query.toLocaleLowerCase('uk-UA');
+  const users = db.prepare('SELECT username FROM users ORDER BY username COLLATE NOCASE ASC').all()
+    .filter(u => u.username.toLocaleLowerCase('uk-UA').includes(normalizedQuery))
+    .slice(0, limit);
+  res.json({ users: users.map(u => ({ username: u.username })) });
+});
+
+app.get('/api/users/:username', (req, res) => {
+  const username = str(req.params.username);
+  const normalizedUsername = username.toLocaleLowerCase('uk-UA');
+  const user = db.prepare('SELECT id, username FROM users').all()
+    .find(u => u.username.toLocaleLowerCase('uk-UA') === normalizedUsername);
+  if (!user) return res.status(404).json({ error: 'Користувача не знайдено.' });
+  const s = db.prepare('SELECT COUNT(*) AS games, COUNT(DISTINCT game) AS kinds, COALESCE(SUM(score),0) AS score, COALESCE(SUM(total),0) AS total FROM results WHERE user_id = ?').get(user.id);
+  res.json({
+    user: { username: user.username },
+    stats: { games: s.games, kinds: s.kinds, correctPct: s.total ? Math.round(100 * s.score / s.total) : 0 }
+  });
+});
+
 app.post('/api/results', needUser, (req, res) => {
   const { game, score, total } = req.body;
   if (!GAMES.includes(game) || !Number.isInteger(score) || !Number.isInteger(total) || total < 1 || total > 100 || score < 0 || score > total)

@@ -19,6 +19,8 @@ window.api = (function () {
   }
   return {
     me: function () { return call('me'); },
+    users: function (query) { return call('users' + (query ? '?q=' + encodeURIComponent(query) : '')); },
+    user: function (username) { return call('users/' + encodeURIComponent(username)); },
     login: function (b) { return call('login', 'POST', b); },
     register: function (b) { return call('register', 'POST', b); },
     logout: function () { return call('logout', 'POST', {}); },
