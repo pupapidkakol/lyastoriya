@@ -1,0 +1,64 @@
+/* ЛяСторія — сторінка теорії (theory.html). Кольори й шрифти — з tokens.css, база — зі style.css. */
+
+.theory-layout { display: grid; grid-template-columns: 260px 1fr; gap: 48px; padding: 36px 0 56px; align-items: start }
+.theory-status { color: var(--color-muted); font-size: 14px }
+.theory-toc ol, .theory-timeline { list-style: none; margin: 0; padding: 0 }
+
+/* ---------- зміст ---------- */
+.theory-toc { position: sticky; top: 88px }
+.theory-toc .label { margin-bottom: 14px }
+.theory-toc ol { border-top: 1px solid var(--color-line) }
+.theory-toc a { display: grid; grid-template-columns: 28px 1fr; gap: 4px 8px; padding: 14px 0 14px 12px; border-bottom: 1px solid var(--color-line); border-left: 2px solid transparent; margin-left: -2px; transition: border-color .2s, color .2s }
+.theory-toc a:hover { color: var(--color-purple) }
+.theory-toc .toc__n { font: 500 11px/1.5 var(--mono); color: var(--color-purple) }
+.theory-toc .toc__t { font-size: 13px; font-weight: 600; line-height: 1.4 }
+.theory-toc .toc__p { grid-column: 2; font: 400 10.5px/1.4 var(--mono); color: var(--color-muted-2) }
+.theory-toc .is-current a { border-left-color: var(--color-purple); color: var(--color-purple) }
+
+/* ---------- розділ ---------- */
+.theory-article { background: var(--color-white); border-radius: var(--r); padding: 32px; scroll-margin-top: 88px }
+.theory-article + .theory-article { margin-top: 20px }
+.theory-article:target { box-shadow: 0 0 0 2px var(--color-purple) }
+.theory-article .label { margin-bottom: 12px }
+.theory-article h2 { font-size: clamp(24px, 3vw, 30px); margin-bottom: 24px }
+
+.theory-fig { margin: 0 0 28px; background: var(--color-tint); border-radius: var(--r); overflow: hidden }
+.theory-fig img { width: 100%; max-height: 420px; object-fit: contain }
+.theory-fig figcaption { padding: 10px 14px; border-top: 1px solid var(--color-line); font: 400 10.5px/1.5 var(--mono); color: var(--color-muted-2) }
+.theory-fig figcaption a { color: var(--color-purple); text-decoration: underline }
+
+.theory-text p { font-size: 16px; line-height: 1.7; max-width: 68ch; margin-bottom: 16px }
+
+.theory-block { margin-top: 28px }
+.theory-block h3 { font-size: 17px; font-weight: 700; margin-bottom: 12px }
+
+.theory-list li { padding: 12px 14px; border-left: 2px solid var(--color-purple); background: var(--color-tint); font-size: 15px; line-height: 1.6 }
+.theory-list li + li { margin-top: 8px }
+.theory-text + .theory-list, .theory-text + .theory-block { margin-top: 4px }
+
+.theory-timeline { border-top: 1px solid var(--color-line) }
+.theory-timeline li { display: grid; grid-template-columns: 96px 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--color-line); font-size: 14px }
+.theory-timeline .tl__d { font: 500 12px/1.6 var(--mono); color: var(--color-purple); white-space: nowrap }
+
+.theory-sources { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--color-line) }
+.theory-sources .label { margin-bottom: 10px; color: var(--color-muted-2) }
+.theory-sources ul { display: flex; flex-wrap: wrap; gap: 6px 20px }
+.theory-sources li { font: 400 11.5px/1.5 var(--mono); color: var(--color-muted) }
+.theory-sources a { color: var(--color-purple); text-decoration: underline }
+
+/* ---------- заклик до квізу ---------- */
+.theory-cta { display: flex; justify-content: space-between; align-items: center; gap: 32px; padding: 56px 0 }
+.theory-cta .label { color: var(--color-yellow) }
+.theory-cta h2 { color: var(--color-white) }
+.theory-cta .lead { margin: 12px 0 0 }
+
+@media (max-width: 900px) {
+  .theory-layout { grid-template-columns: 1fr; gap: 24px }
+  .theory-toc { position: static }
+  .theory-toc .toc__p { display: none }
+  .theory-cta { flex-direction: column; align-items: flex-start; gap: 24px }
+}
+@media (max-width: 560px) {
+  .theory-article { padding: 20px }
+  .theory-timeline li { grid-template-columns: 80px 1fr; gap: 12px }
+}

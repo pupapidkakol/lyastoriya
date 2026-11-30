@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Теорія — ЛяСторія</title>
+  <meta name="description" content="Коротка теорія з історії України: ключові події, постаті та дати.">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/theory.css">
+</head>
+
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo"><span class="logo__bars"><i></i><i></i><i></i></span>ЛяСторія</a>
+      <nav class="nav" aria-label="Головна навігація"><a href="index.html#games">Ігри</a><a
+          href="theory.html">Теорія</a><a href="index.html#results">Результати</a></nav>
+      <div class="header__actions" id="authActions">
+        <a href="auth.html#login" class="btn btn--ghost">Увійти</a>
+        <a href="auth.html#register" class="btn btn--accent">Зареєструватися</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container game-head">
+      <a href="index.html#theory" class="back">← На головну</a>
+      <p class="label" id="theoryLabel">Теорія</p>
+      <h1 id="theoryTitle">Теорія</h1>
+    </div>
+
+    <section class="game-band">
+      <div class="container theory-layout">
+        <aside class="theory-toc" aria-label="Зміст">
+          <p class="label">Зміст</p>
+          <ol id="theoryToc"></ol>
+        </aside>
+        <div id="theoryRoot" aria-live="polite">
+          <p class="theory-status">Завантажуємо теорію…</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="hero-band">
+      <section class="container theory-cta">
+        <div>
+          <p class="label">Наступний крок</p>
+          <h2>Готовий перевірити себе?</h2>
+          <p class="lead">Пройди квіз — і подивись, що запам’яталося.</p>
+        </div>
+        <a href="game.html?g=quiz" class="btn btn--accent">Перейти до квізу <span aria-hidden="true">↗</span></a>
+      </section>
+    </div>
+  </main>
+
+  <footer class="container footer">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a href="index.html" class="logo"><span class="logo__bars"><i></i><i></i><i></i></span>ЛяСторія</a>
+        <span>Знати минуле. Розуміти сьогодні.</span>
+      </div>
+      <nav><a href="index.html#games">Ігри</a><a href="theory.html">Теорія</a><a href="index.html#results">Результати</a></nav>
+    </div>
+    <div class="footer__bottom">
+      <span>© <span id="year">2026</span> ЛяСторія. Створено з цікавістю до історії.</span>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/theory.js"></script>
+</body>
+
+</html>

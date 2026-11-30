@@ -58,9 +58,20 @@
 
             function intro() {
                 panel.textContent = '';
+                const prompt = el('div', 'theory-prompt');
+                const theoryLink = el('a', 'btn btn--ghost', 'Відкрити теорію');
+                theoryLink.href = 'theory.html';
+                theoryLink.appendChild(el('span', null, '↗'));
+                theoryLink.lastChild.setAttribute('aria-hidden', 'true');
+                prompt.append(
+                    el('p', 'label', 'Перед квізом'),
+                    el('p', 'theory-prompt__text', 'Відповіді на питання є в теорії. Повтори її — і квіз піде легше.'),
+                    theoryLink
+                );
                 panel.append(
                     el('p', 'q-text', 'Десять тверджень з історії України. Визнач, чи це факт, чи фейк.'),
                     el('p', 'hint', 'У базі ' + Q.length + ' тверджень, кожен раунд — нові, у випадковому порядку.'),
+                    prompt,
                     btn('Почати', 'btn--accent', play)
                 );
             }

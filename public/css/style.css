@@ -269,6 +269,11 @@ img.is-missing { display: none }
 
 .soon { font-size: 13px; color: var(--color-muted-2) }
 
+/* пропозиція повторити теорію перед квізом */
+.theory-prompt { display: grid; gap: 10px; justify-items: start; margin: 4px 0 24px; padding: 16px 18px; border-left: 2px solid var(--color-purple); background: var(--color-tint); border-radius: var(--radius-sm) }
+.theory-prompt .label { margin: 0 }
+.theory-prompt__text { font-size: 14px; color: var(--color-muted) }
+
 /* ---------- авторизація ---------- */
 .auth { max-width: 420px; padding: 64px 0 }
 .auth h1 { font-size: 36px; margin-bottom: 28px }
