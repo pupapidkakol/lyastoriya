@@ -72,7 +72,7 @@
 |---|---|---|
 | Микита | pupapidkakol | PM / Scrum Master, розробник |
 | Тихон | tykhondominpp2026-art | Тестувальник |
-| Данило | Danylo | Розробник | 
+| Данило | Mun4iK | Розробник | 
 | Арсеній | ArseniiOp | Розробник | 
 | Володимир | volodymyrtokarchukpp2026-del | Дизайн | 
 
