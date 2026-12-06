@@ -328,20 +328,82 @@ describe('Хронологічний виклик (chronology.js)', () => {
 
 // ===========================================================================
 describe('Знайди відповідність (matching-task.js)', () => {
-  const Q = extractLiteral('public/js/games/matching-task.js', 'Q');
-  const A = extractLiteral('public/js/games/matching-task.js', 'A');
+  const DATA = readJson('data/matching-task.json');
+  const Q = DATA.questions;
+  const A = DATA.answers;
   const answerText = (q) => A.find((a) => a.Answerid === q.correctAnswerId).answer;
+  const serve = (data) => ({ fetch: () => ({ ok: true, status: 200, json: () => Promise.resolve(data) }) });
 
   test('дані: кожна правильна відповідь існує і належить лише одному запитанню', () => {
     for (const q of Q) assert.ok(A.some((a) => a.Answerid === q.correctAnswerId), `запитання ${q.Questionid}: немає відповіді ${q.correctAnswerId}`);
     assert.equal(new Set(Q.map((q) => q.correctAnswerId)).size, Q.length, 'дві різні пари не можуть мати одну відповідь');
   });
 
+  test('дані: тексти запитань і відповідей унікальні, немає заглушок', () => {
+    const qs = Q.map((q) => q.question.trim());
+    const as = A.map((a) => a.answer.trim());
+    assert.equal(new Set(qs).size, qs.length, 'повторювані запитання');
+    assert.equal(new Set(as).size, as.length, 'повторювані відповіді');
+    assert.ok(![...qs, ...as].some((t) => /placeholder|^option \d/i.test(t)), 'лишилися заглушки');
+  });
+
+  test('дані: у кожного запитання є джерело з http(s)-посиланням', () => {
+    for (const q of Q) {
+      assert.ok(Array.isArray(q.sources) && q.sources.length > 0, `запитання ${q.Questionid}: немає джерел`);
+      for (const s of q.sources) {
+        assert.ok(typeof s.title === 'string' && s.title.trim(), `запитання ${q.Questionid}: джерело без назви`);
+        assert.match(new URL(s.url).protocol, /^https?:$/, `запитання ${q.Questionid}: некоректне посилання`);
+      }
+    }
+  });
+
   async function start(options) {
     const g = await mountGame('matching-task', options);
+    await flush();
     findByText(g.panel(), 'button', 'Start').click();
     return g;
   }
+
+  test('завантажує public/data/matching-task.json і показує кількість пар', async () => {
+    const g = await mountGame('matching-task');
+    assert.match(g.panel().textContent, /Завантажуємо запитання/);
+    await flush();
+    assert.equal(g.fetchCalls.length, 1);
+    assert.match(g.fetchCalls[0], /\/data\/matching-task\.json$/);
+    assert.ok(g.panel().textContent.includes('У базі ' + Q.length + ' пар'));
+  });
+
+  test('помилка завантаження або зіпсовані дані → повідомлення, гра не стартує', async () => {
+    const g1 = await mountGame('matching-task', { fetch: () => ({ ok: false, status: 404, json: () => Promise.resolve({}) }) });
+    await flush();
+    assert.match(g1.panel().textContent, /Не вдалося завантажити запитання/);
+
+    const dup = JSON.parse(JSON.stringify(DATA));
+    dup.questions[1].correctAnswerId = dup.questions[0].correctAnswerId;
+    const g2 = await mountGame('matching-task', serve(dup));
+    await flush();
+    assert.match(g2.panel().textContent, /Не вдалося завантажити запитання/);
+
+    const few = { questions: Q.slice(0, 3), answers: A };
+    const g3 = await mountGame('matching-task', serve(few));
+    await flush();
+    assert.ok(!g3.panel().querySelectorAll('button').some((b) => b.textContent === 'Start'));
+  });
+
+  test('у підсумку — правильні пари з посиланнями на джерела (rel="noopener noreferrer")', async () => {
+    const g = await start();
+    const shown = g.panel().querySelectorAll('.matching-question').map((b) => Q.find((q) => q.question === b.textContent));
+    play(g, 0);
+    const panel = g.panel();
+    assert.equal(panel.querySelectorAll('.matching-review__item').length, 4);
+    const links = panel.querySelectorAll('.matching-review__source a');
+    assert.equal(links.length, shown.reduce((n, q) => n + q.sources.length, 0));
+    for (const a of links) {
+      assert.equal(a.rel, 'noopener noreferrer');
+      assert.equal(a.target, '_blank');
+    }
+    for (const q of shown) assert.ok(panel.textContent.includes(q.question + ' — ' + answerText(q)));
+  });
   // Робить mistakes неправильних спроб, потім складає всі пари правильно
   function play(g, mistakes) {
     const panel = g.panel();
