@@ -22,6 +22,28 @@ function addCss() {
   if (document.querySelector('link[data-game-css="timeline"]')) return;
   var l = el('link'); l.rel = 'stylesheet'; l.href = CSS_URL; l.setAttribute('data-game-css', 'timeline'); document.head.appendChild(l);
 }
+function eventImage(ev) {
+  if (!ev.image || !ev.image.file) return null;
+  var figure = el('figure', 'tl-event__image');
+  var image = el('img');
+  image.src = 'images/' + encodeURIComponent(ev.image.file);
+  image.alt = ev.image.title || ev.title;
+  image.loading = 'lazy';
+  image.decoding = 'async';
+  image.addEventListener('error', function () { figure.hidden = true; });
+  figure.appendChild(image);
+  var caption = el('figcaption');
+  if (ev.image.title) caption.appendChild(el('span', null, ev.image.title));
+  if (ev.image.url) {
+    var link = el('a', 'link', 'Джерело зображення');
+    link.href = ev.image.url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    caption.appendChild(link);
+  }
+  if (caption.childNodes.length) figure.appendChild(caption);
+  return figure;
+}
 
 export function mount(root) {
   addCss();
@@ -74,6 +96,8 @@ export function mount(root) {
         meta1.append(el('span', null, 'Подія ' + (round + 1) + ' / ' + ROUNDS), el('span', null, 'Бали: ' + total));
 
         var card = el('div', 'tl-event');
+        var image = eventImage(ev);
+        if (image) card.appendChild(image);
         card.append(el('h2', null, ev.title), el('p', null, ev.text));
 
         var yearBox = el('div', 'tl-year'), yearNum = el('span', null, String(value));
