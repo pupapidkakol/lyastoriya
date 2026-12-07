@@ -360,7 +360,7 @@ describe('Знайди відповідність (matching-task.js)', () => {
   async function start(options) {
     const g = await mountGame('matching-task', options);
     await flush();
-    findByText(g.panel(), 'button', 'Start').click();
+    findByText(g.panel(), 'button', 'Почати').click();
     return g;
   }
 
@@ -387,7 +387,7 @@ describe('Знайди відповідність (matching-task.js)', () => {
     const few = { questions: Q.slice(0, 3), answers: A };
     const g3 = await mountGame('matching-task', serve(few));
     await flush();
-    assert.ok(!g3.panel().querySelectorAll('button').some((b) => b.textContent === 'Start'));
+    assert.ok(!g3.panel().querySelectorAll('button').some((b) => b.textContent === 'Почати'));
   });
 
   test('у підсумку — правильні пари з посиланнями на джерела (rel="noopener noreferrer")', async () => {

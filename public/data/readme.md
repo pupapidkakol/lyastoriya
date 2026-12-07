@@ -78,4 +78,4 @@
 
 ## Зображення
 
-`public/images/`: `coin.jpg` (hero), `kyiv.jpg`, `cossacks.jpg`, `revolution.jpg` (картки ігор) — витягнуті з макета.
+`public/images/`: `coin.jpg` (hero), `kyiv.jpg`, `cossacks.jpg`, `revolution.jpg` (картки ігор) та ілюстрації до питань — з Wikimedia Commons. Автор і ліцензія кожного зображення вказані в інтерфейсі та в полі `image` у файлах `public/data/*.json`.
