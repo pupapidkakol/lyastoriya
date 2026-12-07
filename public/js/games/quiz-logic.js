@@ -1,3 +1,8 @@
+/**
+ * @brief Перемішує елементи масиву у випадковому порядку.
+ * @param array Масив елементів для перемішування
+ * @return Новий масив із елементами початкового масиву в випадковому порядку
+ */
 export function shuffle(array) {
   const result = array.slice();
 
@@ -12,6 +17,12 @@ export function shuffle(array) {
   return result;
 }
 
+/**
+ * @brief Перевіряє, чи вибрана відповідь є правильною.
+ * @param question Об'єкт запитання з одним із форматів правильної відповіді
+ * @param selectedAnswer Об'єкт вибраної відповіді
+ * @return true, якщо вибрана відповідь відповідає правильній
+ */
 export function isCorrect(question, selectedAnswer) {
   if (Object.prototype.hasOwnProperty.call(question, 'correctAnswerId')) {
     return selectedAnswer.answerId === question.correctAnswerId;
@@ -22,10 +33,21 @@ export function isCorrect(question, selectedAnswer) {
   return selectedAnswer.correct === true;
 }
 
+/**
+ * @brief Рахує кількість правильних результатів.
+ * @param results Масив булевих значень або перевірок відповідей
+ * @return Кількість значень зі значенням true
+ */
 export function calculateScore(results) {
   return results.filter(Boolean).length;
 }
 
+/**
+ * @brief Рахує відсоток та формує підсумок раунду.
+ * @param score Кількість правильних відповідей
+ * @param total Кількість питань у раунді
+ * @return Об'єкт { score, total, percent }; percent дорівнює 0, якщо total дорівнює 0
+ */
 export function calcResult(score, total) {
   return {
     score: score,
@@ -34,6 +56,11 @@ export function calcResult(score, total) {
   };
 }
 
+/**
+ * @brief Перевіряє структуру банку запитань і його варіантів відповіді.
+ * @param questions Масив запитань для перевірки
+ * @return true, якщо масив і всі запитання мають коректний текст, варіанти та правильну відповідь
+ */
 export function isValidQuestionBank(questions) {
   return Array.isArray(questions) && questions.every((question) => {
     if (!question || typeof question.text !== 'string' || !question.text.trim()) return false;
