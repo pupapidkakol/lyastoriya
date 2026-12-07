@@ -3,3 +3,4 @@ server/data/
 .env
 .vs/
 .vscode/
+docs/doxygen/

@@ -20,7 +20,7 @@ if (box && window.api) {
   window.currentUserPromise.then(function (d) {
     if (!d || !d.user) return;
     box.textContent = '';
-    var s = document.createElement('a'); s.className = 'user'; s.textContent = d.user.username;
+    let s = document.createElement('a'); s.className = 'user'; s.textContent = d.user.username;
     s.href = '/profile.html';
     let b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn--ghost'; b.textContent = 'Вийти';
     b.onclick = function () { api.logout().then(function () { location.reload(); }); };
@@ -34,12 +34,12 @@ if (box && window.api) {
 function showStats(st) {
   if (!st) return;
 
-  var games = document.getElementById('statGames');
-  var pct = document.getElementById('statPct');
-  var kinds = document.getElementById('statKinds');
-  var kindsLabel = document.getElementById('statKindsLabel');
-  var progressLabel = document.getElementById('progLabel');
-  var resultsCta = document.getElementById('resultsCta');
+  let games = document.getElementById('statGames');
+  let pct = document.getElementById('statPct');
+  let kinds = document.getElementById('statKinds');
+  let kindsLabel = document.getElementById('statKindsLabel');
+  let progressLabel = document.getElementById('progLabel');
+  let resultsCta = document.getElementById('resultsCta');
 
   if (games) games.textContent = st.games;
   if (pct) pct.textContent = st.correctPct + '%';

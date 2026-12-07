@@ -1,0 +1,18 @@
+{
+  "questions": [
+    { "questionId": 1, "question": "Placeholder question 1?", "correctAnswerId": 4, "source": null },
+    { "questionId": 2, "question": "Placeholder question 2?", "correctAnswerId": 2, "source": null },
+    { "questionId": 3, "question": "Placeholder question 3?", "correctAnswerId": 1, "source": null },
+    { "questionId": 4, "question": "Placeholder question 4?", "correctAnswerId": 3, "source": null },
+    { "questionId": 5, "question": "Placeholder question 5?", "correctAnswerId": 6, "source": null },
+    { "questionId": 6, "question": "Placeholder question 6?", "correctAnswerId": 5, "source": null }
+  ],
+  "answers": [
+    { "answerId": 1, "answer": "Option 1" },
+    { "answerId": 2, "answer": "Option 2" },
+    { "answerId": 3, "answer": "Option 3" },
+    { "answerId": 4, "answer": "Option 4" },
+    { "answerId": 5, "answer": "Option 5" },
+    { "answerId": 6, "answer": "Option 6" }
+  ]
+}

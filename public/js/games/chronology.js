@@ -1,8 +1,8 @@
 import { shuffle } from './quiz-logic.js';
 
-var ROUNDS = 3, PER = 5, MAX = ROUNDS * PER;
+let ROUNDS = 3, PER = 5, MAX = ROUNDS * PER;
 // [YYYYMMDD для сортування, подія, дата]
-var EV = [
+let EV = [
   [19170317, 'Створення Центральної Ради', '17 березня 1917'],
   [19170623, 'І Універсал Центральної Ради', '23 червня 1917'],
   [19170716, 'ІІ Універсал Центральної Ради', '16 липня 1917'],
@@ -18,13 +18,13 @@ var EV = [
   [19210318, 'Ризький мирний договір', '18 березня 1921']
 ];
 function el(tag, cls, text) {
-  var e = document.createElement(tag);
+  let e = document.createElement(tag);
   if (cls) e.className = cls;
   if (text != null) e.textContent = text;
   return e;
 }
 function btn(label, cls, fn) {
-  var b = el('button', 'btn ' + cls, label);
+  let b = el('button', 'btn ' + cls, label);
   b.type = 'button';
   b.addEventListener('click', fn);
   return b;
@@ -34,7 +34,7 @@ function sample(n) {
 }
 
 export function mount(root) {
-  var panel = el('div', 'panel');
+  let panel = el('div', 'panel');
   root.appendChild(panel);
 
   function intro() {
@@ -47,17 +47,17 @@ export function mount(root) {
   }
 
   function play() {
-    var round = 0, mistakes = 0;
+    let round = 0, mistakes = 0;
 
     function nextRound() {
-      var evs = sample(PER), order = evs.slice().sort((a, b) => { return a[0] - b[0]; }), next = 0;
+      let evs = sample(PER), order = evs.slice().sort((a, b) => { return a[0] - b[0]; }), next = 0;
       panel.textContent = '';
-      var bar = el('div', 'bar'), fill = el('i'); fill.style.width = (round / ROUNDS * 100) + '%'; bar.appendChild(fill);
-      var meta = el('div', 'q-meta'), mLabel = el('span', null, 'Помилки: ' + mistakes);
+      let bar = el('div', 'bar'), fill = el('i'); fill.style.width = (round / ROUNDS * 100) + '%'; bar.appendChild(fill);
+      let meta = el('div', 'q-meta'), mLabel = el('span', null, 'Помилки: ' + mistakes);
       meta.append(el('span', null, 'Раунд ' + (round + 1) + ' / ' + ROUNDS), mLabel);
-      var list = el('div', 'events');
+      let list = el('div', 'events');
       evs.forEach((ev) => {
-        var b = el('button', 'event'); b.type = 'button'; b.appendChild(el('span', null, ev[1]));
+        let b = el('button', 'event'); b.type = 'button'; b.appendChild(el('span', null, ev[1]));
         b.addEventListener('click', () => {
           if (ev === order[next]) {
             b.classList.add('done'); b.disabled = true; b.appendChild(el('span', 'ev-date', ev[2])); next++;
@@ -74,15 +74,15 @@ export function mount(root) {
     }
 
     function done() {
-      var last = round === ROUNDS - 1;
-      var nb = btn(last ? 'Результат' : 'Наступний раунд', 'btn--accent', () => { round++; last ? finish() : nextRound(); });
+      let last = round === ROUNDS - 1;
+      let nb = btn(last ? 'Результат' : 'Наступний раунд', 'btn--accent', () => { round++; last ? finish() : nextRound(); });
       nb.style.marginTop = '16px'; panel.appendChild(nb); nb.focus();
     }
 
     function finish() {
-      var score = Math.max(0, MAX - mistakes);
+      let score = Math.max(0, MAX - mistakes);
       panel.textContent = '';
-      var status = el('p', 'hint', 'Зберігаємо результат…');
+      let status = el('p', 'hint', 'Зберігаємо результат…');
       panel.append(
         el('p', 'big', score + ' / ' + MAX),
         el('p', 'q-text', mistakes === 0 ? 'Бездоганно: жодної помилки.' : mistakes <= 5 ? 'Добре знаєш хронологію.' : 'Варто повторити дати. Спробуй ще раз.'),
@@ -93,7 +93,7 @@ export function mount(root) {
       }).catch((e) => {
         if (e.status === 401) {
           status.textContent = 'Увійди в акаунт, щоб зберігати результати. ';
-          var a = el('a', 'link', 'Увійти'); a.href = 'auth.html#login'; status.appendChild(a);
+          let a = el('a', 'link', 'Увійти'); a.href = 'auth.html#login'; status.appendChild(a);
         } else status.textContent = 'Результат не збережено — сервер недоступний.';
       });
     }
