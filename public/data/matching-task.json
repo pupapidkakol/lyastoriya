@@ -1,18 +1,123 @@
 {
+  "topic": "Гетьманщина (1648–1764)",
+  "version": 1,
   "questions": [
-    { "questionId": 1, "question": "Placeholder question 1?", "correctAnswerId": 4, "source": null },
-    { "questionId": 2, "question": "Placeholder question 2?", "correctAnswerId": 2, "source": null },
-    { "questionId": 3, "question": "Placeholder question 3?", "correctAnswerId": 1, "source": null },
-    { "questionId": 4, "question": "Placeholder question 4?", "correctAnswerId": 3, "source": null },
-    { "questionId": 5, "question": "Placeholder question 5?", "correctAnswerId": 6, "source": null },
-    { "questionId": 6, "question": "Placeholder question 6?", "correctAnswerId": 5, "source": null }
+    {
+      "Questionid": 1,
+      "question": "Хто очолив національно-визвольну війну 1648 року і став засновником Гетьманщини?",
+      "correctAnswerId": 1,
+      "sources": [
+        { "title": "Богдан Хмельницький — Вікіпедія", "url": "https://uk.wikipedia.org/wiki/Богдан_Хмельницький" },
+        { "title": "Khmelnytsky, Bohdan — Encyclopedia of Ukraine", "url": "https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CK%5CH%5CKhmelnytskyBohdan.htm" }
+      ]
+    },
+    {
+      "Questionid": 2,
+      "question": "Як називається рада 1654 року, що ухвалила союз Гетьманщини з Московським царством?",
+      "correctAnswerId": 2,
+      "sources": [
+        { "title": "Переяславська рада — Вікіпедія", "url": "https://uk.wikipedia.org/wiki/Переяславська_рада" },
+        { "title": "Hetman state — Encyclopedia of Ukraine", "url": "https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CH%5CE%5CHetmanState.htm" }
+      ]
+    },
+    {
+      "Questionid": 3,
+      "question": "Коли Богдан Хмельницький уклав із Річчю Посполитою Зборівський договір?",
+      "correctAnswerId": 3,
+      "sources": [
+        { "title": "Зборівський договір — Вікіпедія", "url": "https://uk.wikipedia.org/wiki/Зборівський_договір" }
+      ]
+    },
+    {
+      "Questionid": 4,
+      "question": "Який гетьман уклав із Річчю Посполитою Гадяцький договір 1658 року?",
+      "correctAnswerId": 4,
+      "sources": [
+        { "title": "Гадяцький договір — Вікіпедія", "url": "https://uk.wikipedia.org/wiki/Гадяцький_договір" },
+        { "title": "Vyhovsky, Ivan — Encyclopedia of Ukraine", "url": "https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CV%5CY%5CVyhovskyIvan.htm" }
+      ]
+    },
+    {
+      "Questionid": 5,
+      "question": "Коли козацько-татарське військо розбило московську армію в Конотопській битві?",
+      "correctAnswerId": 5,
+      "sources": [
+        { "title": "Конотопська битва — Вікіпедія", "url": "https://uk.wikipedia.org/wiki/Конотопська_битва" }
+      ]
+    },
+    {
+      "Questionid": 6,
+      "question": "Коли Андрусівське перемир’я поділило Україну по Дніпру між Річчю Посполитою і Московським царством?",
+      "correctAnswerId": 6,
+      "sources": [
+        { "title": "Андрусівське перемир’я — Вікіпедія", "url": "https://uk.wikipedia.org/wiki/Андрусівське_перемир'я" }
+      ]
+    },
+    {
+      "Questionid": 7,
+      "question": "Який гетьман 1708 року уклав союз зі шведським королем Карлом XII проти Петра I?",
+      "correctAnswerId": 7,
+      "sources": [
+        { "title": "Іван Мазепа — Вікіпедія", "url": "https://uk.wikipedia.org/wiki/Іван_Мазепа" },
+        { "title": "Mazepa, Ivan — Encyclopedia of Ukraine", "url": "https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CM%5CA%5CMazepaIvan.htm" }
+      ]
+    },
+    {
+      "Questionid": 8,
+      "question": "Яку гетьманську столицю 1708 року зруйнували московські війська під командуванням Меншикова?",
+      "correctAnswerId": 8,
+      "sources": [
+        { "title": "Батуринська трагедія — Вікіпедія", "url": "https://uk.wikipedia.org/wiki/Батуринська_трагедія" },
+        { "title": "Baturyn — Encyclopedia of Ukraine", "url": "https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CB%5CA%5CBaturyn.htm" }
+      ]
+    },
+    {
+      "Questionid": 9,
+      "question": "Коли відбулася Полтавська битва, у якій Петро I переміг Карла XII та Мазепу?",
+      "correctAnswerId": 9,
+      "sources": [
+        { "title": "Полтавська битва — Вікіпедія", "url": "https://uk.wikipedia.org/wiki/Полтавська_битва" }
+      ]
+    },
+    {
+      "Questionid": 10,
+      "question": "Хто автор «Пактів і конституцій» 1710 року, ухвалених козаками в еміграції в Бендерах?",
+      "correctAnswerId": 10,
+      "sources": [
+        { "title": "Конституція Пилипа Орлика — Вікіпедія", "url": "https://uk.wikipedia.org/wiki/Конституція_Пилипа_Орлика" }
+      ]
+    },
+    {
+      "Questionid": 11,
+      "question": "Який наказний гетьман виступив проти Малоросійської колегії і 1724 року помер ув’язненим у Петропавлівській фортеці?",
+      "correctAnswerId": 11,
+      "sources": [
+        { "title": "Павло Полуботок — Вікіпедія", "url": "https://uk.wikipedia.org/wiki/Павло_Полуботок" },
+        { "title": "Polubotok, Pavlo — Encyclopedia of Ukraine", "url": "https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CP%5CO%5CPolubotokPavlo.htm" }
+      ]
+    },
+    {
+      "Questionid": 12,
+      "question": "Хто був останнім гетьманом, після чого 1764 року Катерина II скасувала гетьманство?",
+      "correctAnswerId": 12,
+      "sources": [
+        { "title": "Кирило Розумовський — Вікіпедія", "url": "https://uk.wikipedia.org/wiki/Кирило_Розумовський" },
+        { "title": "Rozumovsky, Kyrylo — Encyclopedia of Ukraine", "url": "https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CR%5CO%5CRozumovskyKyrylo.htm" }
+      ]
+    }
   ],
   "answers": [
-    { "answerId": 1, "answer": "Option 1" },
-    { "answerId": 2, "answer": "Option 2" },
-    { "answerId": 3, "answer": "Option 3" },
-    { "answerId": 4, "answer": "Option 4" },
-    { "answerId": 5, "answer": "Option 5" },
-    { "answerId": 6, "answer": "Option 6" }
+    { "Answerid": 1, "answer": "Богдан Хмельницький" },
+    { "Answerid": 2, "answer": "Переяславська рада" },
+    { "Answerid": 3, "answer": "1649 рік" },
+    { "Answerid": 4, "answer": "Іван Виговський" },
+    { "Answerid": 5, "answer": "1659 рік" },
+    { "Answerid": 6, "answer": "1667 рік" },
+    { "Answerid": 7, "answer": "Іван Мазепа" },
+    { "Answerid": 8, "answer": "Батурин" },
+    { "Answerid": 9, "answer": "1709 рік" },
+    { "Answerid": 10, "answer": "Пилип Орлик" },
+    { "Answerid": 11, "answer": "Павло Полуботок" },
+    { "Answerid": 12, "answer": "Кирило Розумовський" }
   ]
 }
