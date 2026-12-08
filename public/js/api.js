@@ -9,7 +9,7 @@ window.api = (function () {
     }).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (d) {
         if (!r.ok) {
-          var e = new Error(d.error || 'Помилка сервера');
+          const e = new Error(d.error || 'Помилка сервера');
           e.status = r.status;
           throw e;
         }

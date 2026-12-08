@@ -19,7 +19,7 @@ async function checkSaveErrors(play) {
 
 // ===========================================================================
 describe('Квіз (quiz.js)', () => {
-  const QUIZ = readJson('data/questions(1).json');
+  const QUIZ = readJson('data/questions.json');
   const serve = (data) => ({ fetch: () => ({ ok: true, status: 200, json: () => Promise.resolve(data) }) });
 
   // answerCorrect(n) → чи відповідати правильно на n-те запитання (1..10)
@@ -53,7 +53,7 @@ describe('Квіз (quiz.js)', () => {
     assert.match(g.panel().textContent, /Завантажуємо запитання/);
     await flush();
     assert.equal(g.fetchCalls.length, 1);
-    assert.match(decodeURI(g.fetchCalls[0]), /\/data\/questions\(1\)\.json$/);
+    assert.match(decodeURI(g.fetchCalls[0]), /\/data\/questions\.json$/);
     const text = g.panel().textContent;
     assert.ok(text.includes('10 запитань з теми «' + QUIZ.topic + '»'), 'показано тему');
     assert.ok(text.includes('У базі ' + QUIZ.questions.length + ' запитань'), 'показано кількість');
@@ -331,11 +331,11 @@ describe('Знайди відповідність (matching-task.js)', () => {
   const DATA = readJson('data/matching-task.json');
   const Q = DATA.questions;
   const A = DATA.answers;
-  const answerText = (q) => A.find((a) => a.Answerid === q.correctAnswerId).answer;
+  const answerText = (q) => A.find((a) => a.answerId === q.correctAnswerId).answer;
   const serve = (data) => ({ fetch: () => ({ ok: true, status: 200, json: () => Promise.resolve(data) }) });
 
   test('дані: кожна правильна відповідь існує і належить лише одному запитанню', () => {
-    for (const q of Q) assert.ok(A.some((a) => a.Answerid === q.correctAnswerId), `запитання ${q.Questionid}: немає відповіді ${q.correctAnswerId}`);
+    for (const q of Q) assert.ok(A.some((a) => a.answerId === q.correctAnswerId), `запитання ${q.Questionid}: немає відповіді ${q.correctAnswerId}`);
     assert.equal(new Set(Q.map((q) => q.correctAnswerId)).size, Q.length, 'дві різні пари не можуть мати одну відповідь');
   });
 

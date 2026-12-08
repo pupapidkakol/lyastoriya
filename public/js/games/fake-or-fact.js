@@ -1,9 +1,9 @@
 import { shuffle } from './quiz-logic.js';
 
-var ERA = { rus: 'IX–XIII ст.', koz: 'XV–XVIII ст.', xix: 'XIX ст.', rev: '1917–1921', xx: 'XX ст.', nw: '1991 — сьогодні' };
-var ROUND = 10;
+const ERA = { rus: 'IX–XIII ст.', koz: 'XV–XVIII ст.', xix: 'XIX ст.', rev: '1917–1921', xx: 'XX ст.', nw: '1991 — сьогодні' };
+const ROUND = 10;
 // [епоха, твердження, 1 = факт / 0 = фейк, пояснення]
-var Q = [
+const Q = [
   ['rus', 'Хрещення Русі відбулося 988 року за князя Володимира Святославича.', 1, 'Володимир охрестив Київ і зробив християнство державною релігією.'],
   ['rus', 'Хрещення Русі відбулося 1054 року.', 0, '1054 рік — рік смерті Ярослава Мудрого. Русь охрестили 988 року.'],
   ['rus', 'Софійський собор у Києві заклав Ярослав Мудрий.', 1, 'Собор заклали близько 1037 року; його мозаїки й фрески дійшли до нашого часу.'],
@@ -112,14 +112,15 @@ var Q = [
   ['nw', 'Тризуб затвердили малим гербом України 1992 року.', 1, 'Вигляд великого герба досі не ухвалено остаточно.']
 ];
 
-function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
-function btn(label, cls, fn) { var b = el('button', 'btn ' + cls, label); b.type = 'button'; b.addEventListener('click', fn); return b; }
+function el(tag, cls, text) { let e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function btn(label, cls, fn) { let b = el('button', 'btn ' + cls, label); b.type = 'button'; b.addEventListener('click', fn); return b; }
 function pick() {
   return shuffle(Q).slice(0, ROUND);
 }
 
+/** Монтує гру «Фейк чи факт» у переданий контейнер. */
 export function mount(root) {
-  var panel = el('div', 'panel');
+  let panel = el('div', 'panel');
   root.appendChild(panel);
 
   function intro() {
@@ -132,26 +133,26 @@ export function mount(root) {
   }
 
   function play() {
-    var qs = pick(), i = 0, score = 0;
+    let qs = pick(), i = 0, score = 0;
 
     function ask() {
-      var q = qs[i];
+      let q = qs[i];
       panel.textContent = '';
-      var bar = el('div', 'bar'), fill = el('i'); fill.style.width = (i / ROUND * 100) + '%'; bar.appendChild(fill);
-      var meta = el('div', 'q-meta'); meta.append(el('span', null, ERA[q[0]]), el('span', null, (i + 1) + ' / ' + ROUND));
-      var answers = el('div', 'fact-answers');
+      let bar = el('div', 'bar'), fill = el('i'); fill.style.width = (i / ROUND * 100) + '%'; bar.appendChild(fill);
+      let meta = el('div', 'q-meta'); meta.append(el('span', null, ERA[q[0]]), el('span', null, (i + 1) + ' / ' + ROUND));
+      let answers = el('div', 'fact-answers');
       answers.append(btn('Факт', 'btn--ghost', () => { reply(q, 1, answers); }), btn('Фейк', 'btn--ghost', () => { reply(q, 0, answers); }));
       panel.append(bar, meta, el('p', 'q-text', q[1]), answers);
     }
 
     function reply(q, choice, answers) {
-      var ok = choice === q[2];
+      let ok = choice === q[2];
       if (ok) score++;
       answers.querySelectorAll('button').forEach(function (b) { b.disabled = true; });
-      var v = el('div', 'verdict');
+      let v = el('div', 'verdict');
       v.append(el('b', ok ? 'ok' : 'no', (ok ? 'Правильно. ' : 'Не зовсім. ') + (q[2] ? 'Це факт.' : 'Це фейк.')), el('p', 'hint', q[3]));
-      var last = i === ROUND - 1;
-      var next = btn(last ? 'Результат' : 'Далі', 'btn--accent', () => { i++; last ? finish() : ask(); });
+      let last = i === ROUND - 1;
+      let next = btn(last ? 'Результат' : 'Далі', 'btn--accent', () => { i++; last ? finish() : ask(); });
       v.appendChild(next);
       panel.appendChild(v);
       next.focus();
@@ -159,7 +160,7 @@ export function mount(root) {
 
     function finish() {
       panel.textContent = '';
-      var status = el('p', 'hint', 'Зберігаємо результат…');
+      let status = el('p', 'hint', 'Зберігаємо результат…');
       panel.append(
         el('p', 'big', score + ' / ' + ROUND),
         el('p', 'q-text', score >= 9 ? 'Відмінно, ти добре знаєш історію.' : score >= 6 ? 'Непогано, є що повторити.' : 'Гарний початок. Спробуй ще раз.'),
@@ -171,7 +172,7 @@ export function mount(root) {
       }).catch(function (e) {
         if (e.status === 401) {
           status.textContent = 'Увійди в акаунт, щоб зберігати результати. ';
-          var a = el('a', 'link', 'Увійти'); a.href = 'auth.html#login'; status.appendChild(a);
+          let a = el('a', 'link', 'Увійти'); a.href = 'auth.html#login'; status.appendChild(a);
         } else status.textContent = 'Результат не збережено — сервер недоступний.';
       });
     }

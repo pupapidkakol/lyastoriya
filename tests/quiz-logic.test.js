@@ -32,10 +32,10 @@ describe('shuffle', () => {
 });
 
 describe('isCorrect', () => {
-  test('формат «Знайди відповідність»: correctAnswerId ↔ Answerid', () => {
+  test('формат «Знайди відповідність»: correctAnswerId ↔ answerId', () => {
     const q = { correctAnswerId: 3 };
-    assert.equal(isCorrect(q, { Answerid: 3 }), true);
-    assert.equal(isCorrect(q, { Answerid: 4 }), false);
+    assert.equal(isCorrect(q, { answerId: 3 }), true);
+    assert.equal(isCorrect(q, { answerId: 4 }), false);
   });
 
   test('формат квізу: correct (рядок) ↔ id варіанта', () => {
@@ -51,7 +51,7 @@ describe('isCorrect', () => {
   });
 
   test('correctAnswerId = 0 теж працює (перевірка через hasOwnProperty, а не truthy)', () => {
-    assert.equal(isCorrect({ correctAnswerId: 0 }, { Answerid: 0 }), true);
+    assert.equal(isCorrect({ correctAnswerId: 0 }, { answerId: 0 }), true);
   });
 });
 
@@ -113,7 +113,7 @@ describe('isValidQuestionBank', () => {
   });
 
   test('формат з correctAnswerId', () => {
-    const q = { text: 'Хто?', options: [{ Answerid: 1, text: 'Олег' }, { Answerid: 2, text: 'Ігор' }], correctAnswerId: 2 };
+    const q = { text: 'Хто?', options: [{ answerId: 1, text: 'Олег' }, { answerId: 2, text: 'Ігор' }], correctAnswerId: 2 };
     assert.equal(isValidQuestionBank([q]), true);
     assert.equal(isValidQuestionBank([{ ...q, correctAnswerId: 9 }]), false);
   });
