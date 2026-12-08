@@ -20,9 +20,9 @@ function nonEmpty(s) { return typeof s === 'string' && s.trim() !== ''; }
 function duplicates(list) { return list.filter((x, i) => list.indexOf(x) !== i); }
 
 // ---------------------------------------------------------------------------
-describe('questions(1).json — запитання квізу', () => {
-  const data = readJson('data/questions(1).json');
-  const theory = readJson('data/theory(1).json');
+describe('questions.json — запитання квізу', () => {
+  const data = readJson('data/questions.json');
+  const theory = readJson('data/theory.json');
 
   test('є тема і масив запитань, вистачає щонайменше на один раунд (10)', () => {
     assert.ok(nonEmpty(data.topic), 'topic має бути непорожнім рядком');
@@ -83,14 +83,14 @@ describe('questions(1).json — запитання квізу', () => {
     const ids = new Set(theory.sections.map((s) => s.id));
     for (const q of data.questions) {
       if (q.theoryId === undefined) continue;
-      assert.ok(ids.has(q.theoryId), `запитання ${q.id}: розділу «${q.theoryId}» немає в theory(1).json`);
+      assert.ok(ids.has(q.theoryId), `запитання ${q.id}: розділу «${q.theoryId}» немає в theory.json`);
     }
   });
 });
 
 // ---------------------------------------------------------------------------
-describe('theory(1).json — теорія', () => {
-  const data = readJson('data/theory(1).json');
+describe('theory.json — теорія', () => {
+  const data = readJson('data/theory.json');
 
   test('є тема і непорожній список розділів', () => {
     assert.ok(nonEmpty(data.topic));
