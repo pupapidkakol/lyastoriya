@@ -90,7 +90,7 @@ export function mount(root) {
             panel.append(
                 el('p', 'q-text', 'Поєднуй імена, події та дати. Розгадай, як творилася Гетьманщина.'),
                 el('p', 'hint', 'У базі ' + Q.length + ' пар, у раунді — ' + ROUND + '. Починаєш із ' + MAX_SCORE + ' балів; кожна помилка забирає один бал.'),
-                btn('Start', 'btn--accent', play)
+                btn('Почати', 'btn--accent', play)
             );
         }
 
