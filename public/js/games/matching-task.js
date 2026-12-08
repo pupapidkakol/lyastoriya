@@ -22,12 +22,12 @@ function isValidData(data) {
     if (data.questions.length < ROUND) return false;
     const answerIds = new Set();
     for (const a of data.answers) {
-        if (!a || a.Answerid == null || typeof a.answer !== 'string' || !a.answer.trim()) return false;
-        answerIds.add(a.Answerid);
+        if (!a || a.answerId == null || typeof a.answer !== 'string' || !a.answer.trim()) return false;
+        answerIds.add(a.answerId);
     }
     const used = new Set();
     for (const q of data.questions) {
-        if (!q || q.Questionid == null || typeof q.question !== 'string' || !q.question.trim()) return false;
+        if (!q || q.questionId == null || typeof q.question !== 'string' || !q.question.trim()) return false;
         if (!answerIds.has(q.correctAnswerId) || used.has(q.correctAnswerId)) return false;
         used.add(q.correctAnswerId);
     }
@@ -80,7 +80,7 @@ export function mount(root) {
         });
 
     function start(Q, A) {
-        const answersById = new Map(A.map(answer => [answer.Answerid, answer]));
+        const answersById = new Map(A.map(answer => [answer.answerId, answer]));
 
         function pick() {
             return shuffle(Q).slice(0, ROUND);
@@ -106,21 +106,21 @@ export function mount(root) {
             let matchedAnswerIds = new Set();
 
             function selectQuestion(question, questionEl) {
-                if (matchedQuestionIds.has(question.Questionid)) return;
-                selectedQuestionId = question.Questionid;
+                if (matchedQuestionIds.has(question.questionId)) return;
+                selectedQuestionId = question.questionId;
                 panel.querySelectorAll('.matching-question').forEach(el => el.classList.remove('matching-is-selected'));
                 questionEl.classList.add('matching-is-selected');
             }
 
             function selectAnswer(answer, answerEl) {
-                if (selectedQuestionId == null || matchedAnswerIds.has(answer.Answerid)) return;
+                if (selectedQuestionId == null || matchedAnswerIds.has(answer.answerId)) return;
 
-                let question = questions.find(item => item.Questionid === selectedQuestionId);
+                let question = questions.find(item => item.questionId === selectedQuestionId);
 
                 if (isCorrect(question, answer)) {
-                    matchedQuestionIds.add(question.Questionid);
-                    matchedAnswerIds.add(answer.Answerid);
-                    let questionEl = panel.querySelector(`[data-question-id="${question.Questionid}"]`);
+                    matchedQuestionIds.add(question.questionId);
+                    matchedAnswerIds.add(answer.answerId);
+                    let questionEl = panel.querySelector(`[data-question-id="${question.questionId}"]`);
                     questionEl.classList.add('matching-is-matched');
                     questionEl.disabled = true;
                     answerEl.classList.add('matching-is-matched');
@@ -194,13 +194,13 @@ export function mount(root) {
                 let answersGrid = el('div', 'answers matching-answers');
                 questions.forEach((question) => {
                     let questionEl = btn(question.question, 'matching-question');
-                    questionEl.dataset.questionId = question.Questionid;
+                    questionEl.dataset.questionId = question.questionId;
                     questionEl.addEventListener('click', () => selectQuestion(question, questionEl));
                     answersGrid.appendChild(questionEl);
                 });
                 answers.forEach((answer) => {
                     let answerEl = btn(answer.answer, 'matching-answer');
-                    answerEl.dataset.answerId = answer.Answerid;
+                    answerEl.dataset.answerId = answer.answerId;
                     answerEl.addEventListener('click', () => selectAnswer(answer, answerEl));
                     answersGrid.appendChild(answerEl);
                 });

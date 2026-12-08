@@ -3,7 +3,7 @@
   "version": 1,
   "questions": [
     {
-      "Questionid": 1,
+      "questionId": 1,
       "question": "Хто очолив національно-визвольну війну 1648 року і став засновником Гетьманщини?",
       "correctAnswerId": 1,
       "sources": [
@@ -12,7 +12,7 @@
       ]
     },
     {
-      "Questionid": 2,
+      "questionId": 2,
       "question": "Як називається рада 1654 року, що ухвалила союз Гетьманщини з Московським царством?",
       "correctAnswerId": 2,
       "sources": [
@@ -21,7 +21,7 @@
       ]
     },
     {
-      "Questionid": 3,
+      "questionId": 3,
       "question": "Коли Богдан Хмельницький уклав із Річчю Посполитою Зборівський договір?",
       "correctAnswerId": 3,
       "sources": [
@@ -29,7 +29,7 @@
       ]
     },
     {
-      "Questionid": 4,
+      "questionId": 4,
       "question": "Який гетьман уклав із Річчю Посполитою Гадяцький договір 1658 року?",
       "correctAnswerId": 4,
       "sources": [
@@ -38,7 +38,7 @@
       ]
     },
     {
-      "Questionid": 5,
+      "questionId": 5,
       "question": "Коли козацько-татарське військо розбило московську армію в Конотопській битві?",
       "correctAnswerId": 5,
       "sources": [
@@ -46,7 +46,7 @@
       ]
     },
     {
-      "Questionid": 6,
+      "questionId": 6,
       "question": "Коли Андрусівське перемир’я поділило Україну по Дніпру між Річчю Посполитою і Московським царством?",
       "correctAnswerId": 6,
       "sources": [
@@ -54,7 +54,7 @@
       ]
     },
     {
-      "Questionid": 7,
+      "questionId": 7,
       "question": "Який гетьман 1708 року уклав союз зі шведським королем Карлом XII проти Петра I?",
       "correctAnswerId": 7,
       "sources": [
@@ -63,7 +63,7 @@
       ]
     },
     {
-      "Questionid": 8,
+      "questionId": 8,
       "question": "Яку гетьманську столицю 1708 року зруйнували московські війська під командуванням Меншикова?",
       "correctAnswerId": 8,
       "sources": [
@@ -72,7 +72,7 @@
       ]
     },
     {
-      "Questionid": 9,
+      "questionId": 9,
       "question": "Коли відбулася Полтавська битва, у якій Петро I переміг Карла XII та Мазепу?",
       "correctAnswerId": 9,
       "sources": [
@@ -80,7 +80,7 @@
       ]
     },
     {
-      "Questionid": 10,
+      "questionId": 10,
       "question": "Хто автор «Пактів і конституцій» 1710 року, ухвалених козаками в еміграції в Бендерах?",
       "correctAnswerId": 10,
       "sources": [
@@ -88,7 +88,7 @@
       ]
     },
     {
-      "Questionid": 11,
+      "questionId": 11,
       "question": "Який наказний гетьман виступив проти Малоросійської колегії і 1724 року помер ув’язненим у Петропавлівській фортеці?",
       "correctAnswerId": 11,
       "sources": [
@@ -97,7 +97,7 @@
       ]
     },
     {
-      "Questionid": 12,
+      "questionId": 12,
       "question": "Хто був останнім гетьманом, після чого 1764 року Катерина II скасувала гетьманство?",
       "correctAnswerId": 12,
       "sources": [
@@ -107,17 +107,17 @@
     }
   ],
   "answers": [
-    { "Answerid": 1, "answer": "Богдан Хмельницький" },
-    { "Answerid": 2, "answer": "Переяславська рада" },
-    { "Answerid": 3, "answer": "1649 рік" },
-    { "Answerid": 4, "answer": "Іван Виговський" },
-    { "Answerid": 5, "answer": "1659 рік" },
-    { "Answerid": 6, "answer": "1667 рік" },
-    { "Answerid": 7, "answer": "Іван Мазепа" },
-    { "Answerid": 8, "answer": "Батурин" },
-    { "Answerid": 9, "answer": "1709 рік" },
-    { "Answerid": 10, "answer": "Пилип Орлик" },
-    { "Answerid": 11, "answer": "Павло Полуботок" },
-    { "Answerid": 12, "answer": "Кирило Розумовський" }
+    { "answerId": 1, "answer": "Богдан Хмельницький" },
+    { "answerId": 2, "answer": "Переяславська рада" },
+    { "answerId": 3, "answer": "1649 рік" },
+    { "answerId": 4, "answer": "Іван Виговський" },
+    { "answerId": 5, "answer": "1659 рік" },
+    { "answerId": 6, "answer": "1667 рік" },
+    { "answerId": 7, "answer": "Іван Мазепа" },
+    { "answerId": 8, "answer": "Батурин" },
+    { "answerId": 9, "answer": "1709 рік" },
+    { "answerId": 10, "answer": "Пилип Орлик" },
+    { "answerId": 11, "answer": "Павло Полуботок" },
+    { "answerId": 12, "answer": "Кирило Розумовський" }
   ]
 }
