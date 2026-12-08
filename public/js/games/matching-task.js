@@ -85,16 +85,6 @@ export function mount(root) {
         function pick() {
             return shuffle(Q).slice(0, ROUND);
         }
-      } else {
-        mistakes++;
-        answerEl.classList.add('matching-is-wrong');
-        setTimeout(() => { answerEl.classList.remove('matching-is-wrong'); }, 500);
-        let mistakesLabel = panel.querySelector('.matching-mistakes-count');
-        if (mistakesLabel) mistakesLabel.textContent = 'Помилки: ' + mistakes;
-        let pointsLabel = panel.querySelector('.matching-points-count');
-        if (pointsLabel) pointsLabel.textContent = 'Бали: ' + Math.max(0, MAX_SCORE - mistakes);
-      }
-    }
 
         function intro() {
             panel.textContent = '';
