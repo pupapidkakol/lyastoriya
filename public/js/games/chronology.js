@@ -1,8 +1,8 @@
 import { shuffle } from './quiz-logic.js';
 
-let ROUNDS = 3, PER = 5, MAX = ROUNDS * PER;
+const ROUNDS = 3, PER = 5, MAX = ROUNDS * PER;
 // [YYYYMMDD для сортування, подія, дата]
-let EV = [
+const EV = [
   [19170317, 'Створення Центральної Ради', '17 березня 1917'],
   [19170623, 'І Універсал Центральної Ради', '23 червня 1917'],
   [19170716, 'ІІ Універсал Центральної Ради', '16 липня 1917'],
@@ -33,6 +33,7 @@ function sample(n) {
   return shuffle(EV).slice(0, n);
 }
 
+/** Монтує гру «Хронологічний виклик» у переданий контейнер. */
 export function mount(root) {
   let panel = el('div', 'panel');
   root.appendChild(panel);

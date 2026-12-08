@@ -1,5 +1,5 @@
-let profileParams = new URLSearchParams(window.location.search);
-let viewedUsername = profileParams.get('user') || profileParams.get('username');
+const profileParams = new URLSearchParams(window.location.search);
+const viewedUsername = profileParams.get('user') || profileParams.get('username');
 
 function renderProfile(data, isOther) {
   document.querySelector('.profile__name').textContent = data.user.username;
@@ -8,7 +8,7 @@ function renderProfile(data, isOther) {
     : 'Ваш особистий профіль.';
   document.querySelector('.profile__avatar').alt = 'Аватар ' + data.user.username;
   showStats(data.stats);
-  let progressLabel = document.getElementById('progLabel');
+  const progressLabel = document.getElementById('progLabel');
   if (progressLabel) progressLabel.textContent = isOther ? 'Публічний профіль' : 'Твій профіль';
 }
 
@@ -35,21 +35,21 @@ if (viewedUsername) {
 }
 
 let searchTimer;
-let userSearch = document.getElementById('userSearch');
-let usersList = document.getElementById('usersList');
+const userSearch = document.getElementById('userSearch');
+const usersList = document.getElementById('usersList');
 
 function renderUsers(query) {
   api.users(query).then((data) => {
     usersList.textContent = '';
     if (!data.users.length) {
-      let empty = document.createElement('p');
+      const empty = document.createElement('p');
       empty.className = 'users-list__empty';
       empty.textContent = 'Користувачів не знайдено.';
       usersList.appendChild(empty);
       return;
     }
     data.users.forEach(function (item) {
-      let link = document.createElement('a');
+      const link = document.createElement('a');
       link.className = 'users-list__item';
       link.href = '/profile.html?user=' + encodeURIComponent(item.username);
       link.textContent = item.username;

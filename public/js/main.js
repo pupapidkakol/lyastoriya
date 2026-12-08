@@ -13,19 +13,19 @@ document.querySelectorAll('.epochs__list li').forEach(function (li) {
 });
 
 // Якщо користувач увійшов — замінюємо кнопки в хедері на ім’я та «Вийти»
-let box = document.getElementById('authActions');
+const box = document.getElementById('authActions');
 window.currentUserPromise = window.api ? api.me() : Promise.resolve({ user: null });
 
 if (box && window.api) {
   window.currentUserPromise.then(function (d) {
     if (!d || !d.user) return;
     box.textContent = '';
-    let s = document.createElement('a'); s.className = 'user'; s.textContent = d.user.username;
+    const s = document.createElement('a'); s.className = 'user'; s.textContent = d.user.username;
     s.href = '/profile.html';
-    let b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn--ghost'; b.textContent = 'Вийти';
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn--ghost'; b.textContent = 'Вийти';
     b.onclick = function () { api.logout().then(function () { location.reload(); }); };
     box.append(s, b);
-    let profileParams = new URLSearchParams(window.location.search);
+    const profileParams = new URLSearchParams(window.location.search);
     if (!profileParams.get('user') && !profileParams.get('username')) showStats(d.stats);
   }).catch(function () { });
 }
@@ -34,12 +34,12 @@ if (box && window.api) {
 function showStats(st) {
   if (!st) return;
 
-  let games = document.getElementById('statGames');
-  let pct = document.getElementById('statPct');
-  let kinds = document.getElementById('statKinds');
-  let kindsLabel = document.getElementById('statKindsLabel');
-  let progressLabel = document.getElementById('progLabel');
-  let resultsCta = document.getElementById('resultsCta');
+  const games = document.getElementById('statGames');
+  const pct = document.getElementById('statPct');
+  const kinds = document.getElementById('statKinds');
+  const kindsLabel = document.getElementById('statKindsLabel');
+  const progressLabel = document.getElementById('progLabel');
+  const resultsCta = document.getElementById('resultsCta');
 
   if (games) games.textContent = st.games;
   if (pct) pct.textContent = st.correctPct + '%';

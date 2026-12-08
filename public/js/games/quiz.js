@@ -77,6 +77,7 @@ function questionSources(question) {
   return details;
 }
 
+/** Монтує історичний квіз у переданий контейнер. */
 export function mount(root) {
   let panel = el('div', 'panel');
   root.appendChild(panel);

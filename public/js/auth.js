@@ -1,6 +1,6 @@
-let forms = { login: document.getElementById('loginForm'), register: document.getElementById('registerForm') };
+const forms = { login: document.getElementById('loginForm'), register: document.getElementById('registerForm') };
 function show() {
-  let m = location.hash === '#register' ? 'register' : 'login';
+  const m = location.hash === '#register' ? 'register' : 'login';
   forms.login.hidden = m !== 'login'; forms.register.hidden = m !== 'register';
   document.getElementById('authTitle').textContent = m === 'login' ? 'Вхід' : 'Реєстрація';
 }
@@ -9,7 +9,7 @@ window.addEventListener('hashchange', show); show();
 function bind(form, send) {
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    let err = form.querySelector('.form__error'), b = form.querySelector('button[type=submit]');
+    const err = form.querySelector('.form__error'), b = form.querySelector('button[type=submit]');
     err.textContent = ''; b.disabled = true;
     let data = {};
     new FormData(form).forEach(function (v, k) { data[k] = v; });

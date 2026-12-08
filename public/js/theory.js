@@ -1,8 +1,8 @@
 // Сторінка теорії: усі тексти, дати, джерела й зображення беруться з data/theory.json.
 (function () {
-  let DATA_URL = 'data/theory.json';
-  let root = document.getElementById('theoryRoot');
-  let toc = document.getElementById('theoryToc');
+  const DATA_URL = 'data/theory.json';
+  const root = document.getElementById('theoryRoot');
+  const toc = document.getElementById('theoryToc');
 
   function el(tag, cls, text) {
     let e = document.createElement(tag);

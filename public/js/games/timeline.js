@@ -3,11 +3,11 @@
 // Дані подій і джерела: data/timeline-events.json. Стилі: css/games/timeline.css (підвантажуються тут же).
 import { shuffle } from './quiz-logic.js';
 
-let ROUNDS = 5, PTS = 20, MAX = ROUNDS * PTS;   // MAX = 100 — сервер приймає total ≤ 100
-let FULL_TOL = 2;     // помилка ≤ 2 роки — повні бали
-let ZERO_AT = 100;    // помилка ≥ 100 років — 0 балів, між ними — лінійно
-let THUMB = 24;       // ширина «бігунка» в px (для вирівнювання підписів зі шкалою)
-let DATA_URL = 'data/timeline-events.json', CSS_URL = 'css/games/timeline.css';
+const ROUNDS = 5, PTS = 20, MAX = ROUNDS * PTS;   // MAX = 100 — сервер приймає total ≤ 100
+const FULL_TOL = 2;     // помилка ≤ 2 роки — повні бали
+const ZERO_AT = 100;    // помилка ≥ 100 років — 0 балів, між ними — лінійно
+const THUMB = 24;       // ширина «бігунка» в px (для вирівнювання підписів зі шкалою)
+const DATA_URL = 'data/timeline-events.json', CSS_URL = 'css/games/timeline.css';
 
 function el(tag, cls, text) { let e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 function btn(label, cls, fn) { let b = el('button', 'btn ' + cls, label); b.type = 'button'; b.addEventListener('click', fn); return b; }
@@ -45,6 +45,7 @@ function eventImage(ev) {
   return figure;
 }
 
+/** Монтує гру «Коли це сталося?» у переданий контейнер. */
 export function mount(root) {
   addCss();
   let panel = el('div', 'panel');

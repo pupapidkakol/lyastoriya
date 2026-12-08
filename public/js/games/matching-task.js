@@ -13,6 +13,7 @@ function pick() {
 }
 
 
+/** Монтує гру «Знайди відповідність» у переданий контейнер. */
 export function mount(root) {
   let panel = el('div', 'panel');
   root.appendChild(panel);
